@@ -39,7 +39,7 @@ def _connect_pgbouncer(conn_id: str, dbname: str, sslmode: str | None = None):
     tags=["marma", "ecommerce", "pgbouncer"],
 )
 def fetch_ecommerce_tables():
-    """Query `information_schema.tables` on the `ecommerce` database."""
+    """Query `information_schema.tables` on the `e_commerce` database."""
 
     @task
     def list_ecommerce_tables() -> dict[str, Any]:
@@ -49,7 +49,7 @@ def fetch_ecommerce_tables():
         conf = dict(dag_run.conf) if dag_run and dag_run.conf else {}
 
         conn_id = str(conf.get("conn_id", "pgbouncer_rds_iam"))
-        dbname = str(conf.get("dbname", "ecommerce"))
+        dbname = str(conf.get("dbname", "e_commerce"))
         sslmode = conf.get("sslmode")
 
         conn = _connect_pgbouncer(conn_id=conn_id, dbname=dbname, sslmode=sslmode)
